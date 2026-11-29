@@ -19,7 +19,7 @@ const icono = L.icon({
 const servicio = import.meta.env.VITE_NOMINATIM_PROXY_URL?.trim() ||
   (import.meta.env.DEV ? "http://127.0.0.1:3101/buscar-ubicacion" : "");
 
-export default function BuscadorUbicacion() {
+export default function BuscadorUbicacion({ titulo = "Ubicación de la ruta" }) {
   const id = useId();
   const [consulta, setConsulta] = useState("");
   const [solicitud, setSolicitud] = useState(null);
@@ -170,7 +170,7 @@ export default function BuscadorUbicacion() {
 
   return (
     <section className="buscador-ubicacion" aria-labelledby={`${id}-titulo`}>
-      <h2 id={`${id}-titulo`}>Ubicación de la ruta</h2>
+      <h2 id={`${id}-titulo`}>{titulo}</h2>
       <form className="formulario buscador-ubicacion__formulario" onSubmit={buscar} noValidate aria-busy={cargando}>
         <label htmlFor={`${id}-consulta`}>Lugar o dirección pública en Chile</label>
         <p id={`${id}-ayuda`}>Por ejemplo, Temuco o Pucón. Evita ingresar domicilios particulares o datos personales.</p>

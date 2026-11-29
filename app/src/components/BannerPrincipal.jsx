@@ -11,7 +11,7 @@ export default function BannerPrincipal({ titulo, subtitulo }) {
         {palabras.join(" ")} <span>{ultimaPalabra}</span>
       </h1>
 
-      <p className="banner-subtitulo">{subtitulo}</p>
+      {subtitulo && <p className="banner-subtitulo">{subtitulo}</p>}
 
       <Buscador
         placeholder="Busca destinos, eventos o servicios"

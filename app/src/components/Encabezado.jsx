@@ -1,4 +1,6 @@
+import { useRef, useState } from "react";
 import { Link, NavLink } from "react-router";
+import { enlaceSitio } from "../enlacesSitio.js";
 import "./Encabezado.css";
 
 // Vistas de la app React (contrato del Laboratorio 07).
@@ -9,46 +11,46 @@ const enlaces = [
   { texto: "Proponer ruta", ruta: "/proponer-ruta" },
 ];
 
-// La app Vite vive en /app y no sirve las páginas HTML del repositorio.
-// Estas páginas NO son rutas de React Router: se mantienen como enlaces
-// HTML normales. En desarrollo local se abren las páginas publicadas y en
-// GitHub Pages se usa la ruta absoluta del proyecto.
-const SITIO_PUBLICADO = "https://galbornoz-uct.github.io";
-const RUTA_PROYECTO = "/proyecto-frontend-novastack";
-
 const paginasEstaticas = [
-  { texto: "Lugares", pagina: "pages/lugares.html" },
+  { texto: "Lugares de interés", pagina: "pages/lugares.html" },
+  { texto: "Clima", pagina: "pages/clima.html" },
   { texto: "Eventos", pagina: "pages/eventos.html" },
-  { texto: "Servicios", pagina: "pages/servicios.html" },
+  { texto: "Explorar", pagina: "pages/explorar.html" },
+  { texto: "Guías de viaje", pagina: "pages/guias.html" },
 ];
 
-function crearRutaEstatica(pagina) {
-  const ruta = `${RUTA_PROYECTO}/${pagina}`;
-  const enDesarrolloLocal =
-    typeof window !== "undefined" &&
-    (window.location.hostname === "localhost" ||
-      window.location.hostname === "127.0.0.1");
-
-  return enDesarrolloLocal ? `${SITIO_PUBLICADO}${ruta}` : ruta;
-}
-
-// NavLink entrega { isActive }. Devolvemos "activo", la clase que ya
-// estiliza Encabezado.css, solo cuando la ruta coincide con la URL actual.
-const claseActiva = ({ isActive }) => (isActive ? "activo" : undefined);
-
 export default function Encabezado() {
+  const [abierto, setAbierto] = useState(false);
+  const boton = useRef(null);
+
+  function cerrarMenu() {
+    setAbierto(false);
+  }
+
   return (
-    <header className="navegacion-principal">
-      <Link className="logo" to="/" aria-label="EcoRuta - Ir al inicio">
+    <header className={`navegacion-principal menu-listo${abierto ? " menu-abierto" : ""}`} onKeyDown={(event) => {
+      if (event.key === "Escape" && abierto) {
+        cerrarMenu();
+        boton.current?.focus();
+      }
+    }}>
+      <Link className="logo" to="/" aria-label="EcoRuta - Ir al inicio" onClick={cerrarMenu}>
         EcoRuta
       </Link>
-
-      <nav id="menu-principal" aria-label="Navegación principal">
+      <button ref={boton} className="menu-boton" type="button" aria-expanded={abierto}
+        aria-controls="menu-principal" aria-label={abierto ? "Cerrar menú principal" : "Abrir menú principal"}
+        onClick={() => setAbierto(!abierto)}><span aria-hidden="true">☰</span></button>
+      <nav id="menu-principal" aria-label="Navegación principal" onClick={(event) => {
+        if (event.target.closest("a")) {
+          cerrarMenu();
+          if (window.matchMedia("(max-width: 767.98px)").matches) boton.current?.focus();
+        }
+      }}>
         <ul>
           {enlaces.map(({ texto, ruta }) => (
             <li key={ruta}>
               {/* "end" en Inicio: "/" no debe quedar activo en /rutas */}
-              <NavLink to={ruta} end={ruta === "/"} className={claseActiva}>
+              <NavLink to={ruta} end={ruta === "/"}>
                 {texto}
               </NavLink>
             </li>
@@ -56,7 +58,7 @@ export default function Encabezado() {
 
           {paginasEstaticas.map(({ texto, pagina }) => (
             <li key={pagina}>
-              <a href={crearRutaEstatica(pagina)}>{texto}</a>
+              <a href={enlaceSitio(pagina)}>{texto}</a>
             </li>
           ))}
         </ul>

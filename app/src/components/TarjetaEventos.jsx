@@ -1,5 +1,6 @@
 
 import "./TarjetaEventos.css";
+import { enlaceSitio } from "../enlacesSitio.js";
 
 export default function TarjetaEventos({ titulo, eventos = [] }) {
   const listaEventos = Array.isArray(eventos) ? eventos : [];
@@ -36,7 +37,7 @@ export default function TarjetaEventos({ titulo, eventos = [] }) {
 
       <a
         className="tarjeta-eventos__ver-todos"
-        href="https://galbornoz-uct.github.io/proyecto-frontend-novastack/pages/eventos.html"
+        href={enlaceSitio("pages/eventos.html")}
       >
         Ver todos los eventos
       </a>

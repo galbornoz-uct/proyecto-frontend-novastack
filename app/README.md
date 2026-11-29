@@ -43,3 +43,17 @@ The React Compiler is not enabled on this template because of its impact on dev 
 ## Expanding the Oxlint configuration
 
 If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and Oxlint's TypeScript related rules in your project.
+
+## Diseño de Inicio y sitio HTML
+
+La portada React conserva el banner, la distribución de eventos–mapa–clima y
+los accesos de explorar/servicios del `index.html` principal. La navegación
+reutiliza `css/navegacion.css`, con menú móvil, cierre con Escape y controles
+accesibles. El banner permite buscar contenido del sitio y seguir sus enlaces.
+El mapa utiliza el buscador Nominatim/Leaflet existente y el clima consulta
+Open-Meteo; rutas, reseñas y sugerencias conservan su integración con la API propia.
+
+En desarrollo, los enlaces a las páginas HTML abren el sitio publicado. En
+producción utilizan la ruta del proyecto en GitHub Pages. El aviso de publicación
+y las limitaciones de la API propia siguen aplicando. `npm run build` actualiza
+`aplicacion/` con el diseño React; la portada HTML conserva su contenido estático.

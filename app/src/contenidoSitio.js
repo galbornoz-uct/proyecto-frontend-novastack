@@ -1,0 +1,27 @@
+// Contenido del buscador del sitio HTML, adaptado a la navegación React.
+export const catalogo = [
+        ['Pucón', 'Destino', 'Accesos, horarios y tarifas pendientes de verificar.', 'destinos volcan lago', 'pages/explorar.html#destinos'],
+        ['Villarrica', 'Destino', 'Información de visita pendiente de verificar.', 'destinos lago', 'pages/explorar.html#destinos'],
+        ['Parque Nacional Conguillío', 'Destino', 'Acceso específico y condiciones pendientes de confirmar.', 'destinos naturaleza araucarias', 'pages/explorar.html#destinos'],
+        ['Cerro Ñielol', 'Lugar de interés', 'Consulta la ficha de este lugar en Temuco.', 'lugares cerro naturaleza', 'pages/lugares.html'],
+        ['Museo Regional de la Araucanía', 'Lugar de interés', 'Consulta la ficha del museo en Temuco.', 'lugares museo cultura', 'pages/lugares.html'],
+        ['Pabellón Araucanía', 'Lugar de interés', 'Consulta la ficha del espacio cultural.', 'lugares arquitectura cultura', 'pages/lugares.html'],
+        ['Festival de Gastronomía Mapuche MOGEKONMEN', 'Evento', 'Consulta la información del festival en Curarrehue.', 'eventos festival comida gastronomia cultura', 'pages/eventos.html#evento-mogekonmen'],
+        ['EXPOSOFO 2026', 'Evento', 'Feria agrícola y ganadera en Parque SOFO, Temuco.', 'eventos exposofo feria', 'pages/eventos.html#evento-exposofo'],
+        ['Trekking Guiado', 'Evento', 'Fecha e información oficial pendientes de confirmación.', 'eventos trekking senderismo', 'pages/eventos.html#evento-trekking'],
+        ['Senderismo por definir', 'Ruta pendiente', 'No representa un itinerario habilitado ni un recorrido oficial.', 'rutas actividades trekking caminata', 'pages/explorar.html#actividades'],
+        ['Ciclismo por definir', 'Ruta pendiente', 'Trazado, distancia y dificultad pendientes de confirmar.', 'rutas actividades bicicleta', 'pages/explorar.html#actividades'],
+        ['Alojamiento', 'Servicios', 'Los alojamientos publicados son ejemplos ficticios.', 'servicios cabañas hospedaje hostal hotel', 'pages/servicios.html#alojamiento'],
+        ['Transporte', 'Servicios', 'Los servicios publicados son ejemplos ficticios.', 'servicios traslados viaje', 'pages/servicios.html#transporte'],
+        ['Restaurantes y cafeterías en Temuco', 'Servicios', 'Consulta locales y direcciones en el catálogo gastronómico.', 'gastronomia restaurantes cafeterias comida donde comer temuco', 'pages/gastronomia.html'],
+        ['Restaurant La Caleta', 'Restaurante · Temuco', 'Ubicado en Avenida San Martín 0204, Barrio Dreves.', 'gastronomia restaurante comida temuco', 'pages/gastronomia.html#restaurant-la-caleta'],
+        ['Restaurant Don Pedro', 'Restaurante · Temuco', 'Ubicado en San Guillermo 905, Barrio Dreves.', 'gastronomia restaurante comida temuco', 'pages/gastronomia.html#restaurant-don-pedro'],
+        ['Restaurant A La Antigua', 'Restaurante · Temuco', 'Ubicado en General Mackenna 825, Centro.', 'gastronomia restaurante comida temuco', 'pages/gastronomia.html#restaurant-a-la-antigua'],
+        ['Cafetería Marriet', 'Cafetería · Temuco', 'Ubicada en Av. Alemania 0671, Portal Temuco, nivel 2.', 'gastronomia cafeteria cafe temuco', 'pages/gastronomia.html#cafeteria-marriet'],
+        ['Cafetería Austral', 'Cafetería · Temuco', 'Ubicada en Manuel Bulnes 699, local 105.', 'gastronomia cafeteria cafe temuco', 'pages/gastronomia.html#cafeteria-austral'],
+        ['Raíces del Ñielol', 'Emprendimiento · Ejemplo ficticio', 'Ficha ilustrativa; no corresponde a un negocio verificado.', 'emprendimientos artesanias sustentabilidad', 'pages/emprendimientos.html#raices-del-nielol'],
+        ['Sabores del Volcán', 'Emprendimiento · Ejemplo ficticio', 'Ficha ilustrativa; no corresponde a un negocio verificado.', 'emprendimientos miel comida gastronomia productos', 'pages/emprendimientos.html#gastronomia'],
+        ['Guías de viaje', 'Guías', 'Información de guías y zonas de recorrido por definir.', 'guias turismo recorridos', 'pages/guias.html'],
+        ['Clima', 'Clima', 'Consulta el clima de la región.', 'clima pronostico tiempo temperatura ciudades', 'pages/clima.html'],
+        ['Mapa de La Araucanía', 'Mapa interactivo', 'Busca un lugar de Chile y consulta su ubicación.', 'mapa ubicacion destinos', '/proponer-ruta']
+    ].map(([titulo, categoria, descripcion, etiquetas, href]) => ({ titulo, categoria, descripcion, etiquetas, href }));

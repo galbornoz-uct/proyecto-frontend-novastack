@@ -1,0 +1,53 @@
+.pagina-inicio { text-align: left; }
+
+/* Misma distribución del HTML: eventos, mapa y clima; después explorar. */
+.inicio-distribucion {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  grid-template-areas: "eventos" "mapa" "clima" "explorar";
+  align-items: start;
+  gap: 18px;
+  padding: 18px 14px 0;
+}
+.inicio-distribucion > * { min-width: 0; }
+.inicio-distribucion > .tarjeta-eventos { grid-area: eventos; }
+.inicio-mapa { grid-area: mapa; scroll-margin-top: 110px; }
+.inicio-mapa > .buscador-ubicacion {
+  width: 100%; max-width: none; margin: 0; padding: 22px;
+  border-radius: 18px;
+  background: linear-gradient(145deg, #fff, #e8f4ef);
+}
+.inicio-distribucion > .clima-actual {
+  grid-area: clima;
+  width: 100%; max-width: none; margin: 0; padding: 22px;
+  border-top-color: var(--dorado); border-radius: 18px;
+}
+.inicio-distribucion h2 { font-size: 24px; line-height: 1.25; }
+.inicio-distribucion .clima-actual__temperatura { font-size: 48px; }
+.inicio-rutas > .estado,
+.inicio-comunidad {
+  width: calc(100% - 28px); max-width: 1160px; margin: 24px auto;
+}
+.inicio-comunidad > .sugerencias { width: 100%; max-width: none; margin: 0; }
+.inicio-rutas > .boton {
+  display: flex; align-items: center; justify-content: center;
+  width: fit-content; min-height: 44px; max-width: calc(100% - 28px);
+  margin: 24px auto; padding: 12px 24px;
+  color: var(--blanco); background: var(--cafe);
+  border-radius: 10px; text-decoration: none; font-weight: bold;
+}
+.inicio-rutas > .boton:hover { background: var(--verde); }
+@media (min-width: 768px) {
+  .inicio-distribucion {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-template-areas: "eventos clima" "mapa mapa" "explorar explorar";
+    gap: 20px; padding: 20px 24px 0;
+  }
+}
+@media (min-width: 1100px) {
+  .inicio-distribucion {
+    grid-template-columns: minmax(245px, 340px) minmax(0, 1fr) minmax(245px, 340px);
+    grid-template-areas: "eventos mapa clima" "explorar explorar explorar";
+    gap: 24px; padding: 24px 48px 0;
+  }
+}
