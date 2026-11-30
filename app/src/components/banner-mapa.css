@@ -54,6 +54,7 @@
   font-family: Georgia, "Times New Roman", serif;
   font-size: clamp(38px, 7vw, 64px);
   line-height: 1.12;
+  letter-spacing: normal;
   text-shadow: 0 2px 8px rgba(0, 0, 0, 0.28);
 }
 

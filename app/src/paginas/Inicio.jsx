@@ -5,6 +5,19 @@ import BannerPrincipal from "../components/BannerPrincipal.jsx";
 import ListaRutas from "../components/ListaRutas.jsx";
 import Sugerencias from "../components/Sugerencias.jsx";
 import ClimaActual from "../components/ClimaActual.jsx";
+import BuscadorUbicacion from "../components/BuscadorUbicacion.jsx";
+import TarjetaEventos from "../components/TarjetaEventos.jsx";
+import BloqueInformativo from "../components/BloqueInformativo.jsx";
+import { enlaceSitio } from "../enlacesSitio.js";
+import "./Inicio.css";
+
+const eventos = [
+  { id: "mogekonmen", nombre: "Festival de Gastronomía Mapuche MOGEKONMEN",
+    informacion: "30 de octubre al 1 de noviembre de 2026 — Curarrehue, La Araucanía",
+    enlace: "https://temucotelevision.cl/web/2026/10/12/festival-de-gastronomia-mapuche-mogekonmen-regresa-a-kurarewe-el-30-y-31-de-octubre-y-1-de-noviembre/" },
+  { id: "exposofo", nombre: "EXPOSOFO 2026", informacion: "19 al 22 de noviembre de 2026 — Parque SOFO, Temuco", enlace: "https://exposofo.cl/" },
+  { id: "trekking", nombre: "Trekking Guiado", informacion: "Fecha por confirmar — Senderos de La Araucanía. Información oficial del evento pendiente de confirmación.", enlace: enlaceSitio("pages/eventos.html#evento-trekking") },
+];
 
 export default function Inicio() {
   const [rutas, setRutas] = useState([]);
@@ -52,51 +65,58 @@ export default function Inicio() {
   }, []);
 
   return (
-    <>
+    <div className="pagina-inicio">
       <BannerPrincipal
-        titulo="Explora La Araucanía"
-        subtitulo="Descubre rutas y paisajes únicos del sur de Chile."
+        titulo="Explora la Araucanía"
       />
-
-      {cargando && (
-        <p className="estado" role="status">
-          Cargando rutas destacadas...
-        </p>
-      )}
-
-      {error && (
-        <p className="estado error" role="alert">
-          {error}
-        </p>
-      )}
-
-      {!cargando && !error && rutas.length === 0 && (
-        <p className="estado" role="status">
-          No hay rutas disponibles por el momento.
-        </p>
-      )}
-
-      {!cargando && !error && rutas.length > 0 && (
-        <ListaRutas
-          rutas={rutas.slice(0, 3)}
-          titulo="Rutas destacadas"
-        />
-      )}
-
-      {!cargando && !error && rutas.length > 3 && (
-        <ListaRutas
-          rutas={rutas.slice(3)}
-          titulo="Más rutas para descubrir"
-        />
-      )}
-
-      <Link to="/rutas" className="boton">
-        Ver todas las rutas
-      </Link>
-      <div className="inicio-complementos">
+      <div className="inicio-distribucion">
+        <TarjetaEventos titulo="Próximos eventos" eventos={eventos} />
+        <div className="inicio-mapa" id="mapa">
+          <BuscadorUbicacion titulo="Mapa de La Araucanía" />
+        </div>
         <ClimaActual />
+        <BloqueInformativo titulo="Explorar La Araucanía" secciones={["Explorar La Araucanía", "Servicios para tu viaje"]} />
+      </div>
+      <div className="inicio-rutas">
+        {cargando && (
+          <p className="estado" role="status">
+            Cargando rutas destacadas...
+          </p>
+        )}
+
+        {error && (
+          <p className="estado error" role="alert">
+            {error}
+          </p>
+        )}
+
+        {!cargando && !error && rutas.length === 0 && (
+          <p className="estado" role="status">
+            No hay rutas disponibles por el momento.
+          </p>
+        )}
+
+        {!cargando && !error && rutas.length > 0 && (
+          <ListaRutas
+            rutas={rutas.slice(0, 3)}
+            titulo="Rutas destacadas"
+          />
+        )}
+
+        {!cargando && !error && rutas.length > 3 && (
+          <ListaRutas
+            rutas={rutas.slice(3)}
+            titulo="Más rutas para descubrir"
+          />
+        )}
+
+        <Link to="/rutas" className="boton">
+          Ver todas las rutas
+        </Link>
+      </div>
+      <div className="inicio-comunidad">
         <Sugerencias />
       </div>
-    </>
+    </div>
   );
 }
