@@ -24,7 +24,7 @@
         ['Sabores del Volcán', 'Emprendimiento · Ejemplo ficticio', 'Ficha ilustrativa; no corresponde a un negocio verificado.', 'emprendimientos miel comida gastronomia productos', 'pages/emprendimientos.html#gastronomia'],
         ['Guías de viaje', 'Guías', 'Información de guías y zonas de recorrido por definir.', 'guias turismo recorridos', 'pages/guias.html'],
         ['Clima', 'Clima', 'Datos estáticos de ejemplo; no es un pronóstico en tiempo real.', 'clima pronostico tiempo temperatura ciudades', 'pages/clima.html'],
-        ['Mapa de La Araucanía', 'Mapa provisional', 'El mapa interactivo está pendiente de implementación.', 'mapa ubicacion destinos', 'index.html#mapa']
+        ['Mapa de La Araucanía', 'Mapa interactivo', 'Busca un lugar de Chile y consulta su ubicación en OpenStreetMap.', 'mapa ubicacion destinos', 'index.html#mapa']
     ].map(([titulo, categoria, descripcion, etiquetas, href]) => ({ titulo, categoria, descripcion, etiquetas, href }));
 
     const normalizar = (texto) => texto.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().trim().replace(/\s+/g, ' ');

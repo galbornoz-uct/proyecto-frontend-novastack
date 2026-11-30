@@ -545,3 +545,21 @@ otro integrante antes del merge. La compilación generada queda fuera de ese
 PR: se vuelve a generar y se publica en un PR independiente después de
 integrar el código y configurar la URL pública. Las evidencias individuales,
 la revisión en GitHub y los registros de Trello se completan por el equipo.
+
+## Mapa compartido en las dos portadas
+
+El Inicio HTML muestra el mismo buscador Nominatim/Leaflet que Inicio de React.
+El mapa de OpenStreetMap aparece desde la carga, centrado en Temuco; buscar un
+lugar añade su marcador, nombre y coordenadas. Las consultas siguen pasando por
+el intermediario existente, con caché, límite de peticiones y atribución.
+
+Vite genera `aplicacion/mapa.html` además de `aplicacion/index.html` con
+`cd app` y `npm run build`. La portada HTML incorpora esa vista en un marco
+accesible cuya altura se adapta al contenido. No requiere otro servicio ni clave.
+La versión publicada usa `VITE_NOMINATIM_PROXY_URL` y el mismo origen autorizado
+en Render, porque ambas portadas se alojan en GitHub Pages.
+
+Para revisar el HTML localmente, sirve la raíz por HTTP, levanta Vite en
+`http://localhost:5173` y ejecuta `node servidor/nominatim.mjs` desde `app/`.
+El HTML local carga el mapa desde Vite para usar el intermediario local.
+El resto de la aplicación local utiliza `npm run api` como antes.

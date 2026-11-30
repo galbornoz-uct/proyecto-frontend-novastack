@@ -14,8 +14,10 @@
     <link rel="stylesheet" href="css/navegacion.css">
     <link rel="stylesheet" href="css/distribucion.css">
     <link rel="stylesheet" href="css/footer.css">
+    <link rel="stylesheet" href="css/mapa.css">
     <script src="js/menu.js" defer></script>
     <script src="js/buscador.js" defer></script>
+    <script src="js/mapa.js" defer></script>
 </head>
 <body>
     <header class="navegacion-principal">
@@ -116,9 +118,9 @@
         </article>
 
         <!-- MAPA -->
-        <section class="mapa-principal" id="mapa">
-            <h2>Mapa de La Araucanía</h2>
-            <p>Próximamente podrás explorar destinos turísticos, rutas y emprendimientos locales en nuestro mapa interactivo.</p>
+        <section class="mapa-principal mapa-interactivo" id="mapa" aria-label="Mapa de La Araucanía">
+            <iframe id="mapa-ecoruta" src="aplicacion/mapa.html" title="Mapa de La Araucanía y buscador de ubicaciones" loading="lazy"></iframe>
+            <noscript><p>Activa JavaScript para usar el mapa interactivo.</p></noscript>
         </section>
 
         <!-- EXPLORAR Y SERVICIOS -->
