@@ -1,0 +1,265 @@
+.pagina-gastronomia {
+  --gastronomia-verde: #153d30;
+  --gastronomia-verde-claro: #e4f1e6;
+  --gastronomia-turquesa: #087f83;
+  --gastronomia-dorado: #f2be62;
+  --gastronomia-crema: #fff9ef;
+  --gastronomia-blanco: #fff;
+  --gastronomia-texto: #24382f;
+  --gastronomia-suave: #52665d;
+  --gastronomia-borde: #e7e5dd;
+  color: var(--gastronomia-texto);
+  font-family: Arial, Helvetica, sans-serif;
+  text-align: left;
+}
+
+.gastronomia-hero {
+  position: relative;
+  display: flex;
+  min-height: 320px;
+  align-items: center;
+  isolation: isolate;
+  overflow: hidden;
+  color: var(--gastronomia-blanco);
+}
+
+.gastronomia-hero::after {
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  background: linear-gradient(110deg, rgba(21, 61, 48, .94), rgba(21, 61, 48, .72));
+  content: "";
+}
+
+.gastronomia-hero__imagen {
+  position: absolute;
+  z-index: -2;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  max-width: none;
+  object-fit: cover;
+  object-position: center 48%;
+}
+
+.gastronomia-hero__contenido {
+  width: calc(100% - 48px);
+  max-width: 1120px;
+  margin: 0 auto;
+  padding-block: 54px;
+}
+
+.gastronomia-hero__etiqueta,
+.gastronomia-catalogo__etiqueta {
+  margin: 0 0 10px;
+  font-size: .8rem;
+  font-weight: 700;
+  letter-spacing: .1em;
+  text-transform: uppercase;
+}
+
+.gastronomia-hero__etiqueta {
+  color: var(--gastronomia-dorado);
+}
+
+.gastronomia-hero h1 {
+  max-width: 720px;
+  margin: 0 0 14px;
+  color: var(--gastronomia-blanco);
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: clamp(2.2rem, 8vw, 4rem);
+  line-height: 1.08;
+  overflow-wrap: anywhere;
+}
+
+.gastronomia-hero__contenido > p:last-child {
+  max-width: 620px;
+  margin: 0;
+  font-size: 1.05rem;
+  line-height: 1.65;
+  overflow-wrap: anywhere;
+}
+
+.gastronomia-catalogo {
+  width: calc(100% - 36px);
+  max-width: 1168px;
+  margin: 36px auto 48px;
+}
+
+.gastronomia-catalogo__cabecera {
+  margin-bottom: 22px;
+}
+
+.gastronomia-catalogo__etiqueta {
+  color: var(--gastronomia-turquesa);
+}
+
+.gastronomia-catalogo h2 {
+  margin: 0 0 10px;
+  color: var(--gastronomia-verde);
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: clamp(1.7rem, 5vw, 2.25rem);
+  line-height: 1.2;
+}
+
+.gastronomia-catalogo__cabecera > p:last-child {
+  margin: 0;
+  color: var(--gastronomia-suave);
+  line-height: 1.6;
+}
+
+.gastronomia-aviso {
+  margin-bottom: 22px;
+  padding: 15px 17px;
+  border-left: 4px solid var(--gastronomia-dorado);
+  border-radius: 0 10px 10px 0;
+  background: var(--gastronomia-verde-claro);
+  line-height: 1.55;
+  overflow-wrap: anywhere;
+}
+
+.gastronomia-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr));
+  align-items: stretch;
+  gap: 18px;
+}
+
+.tarjeta-gastronomia {
+  display: flex;
+  min-width: 0;
+  flex-direction: column;
+  overflow: hidden;
+  border: 1px solid var(--gastronomia-borde);
+  border-radius: 14px;
+  background: var(--gastronomia-blanco);
+  box-shadow: 0 8px 24px rgba(21, 61, 48, .12);
+  scroll-margin-top: 12rem;
+}
+
+.tarjeta-gastronomia__figura {
+  position: relative;
+  margin: 0;
+}
+
+.tarjeta-gastronomia__figura img {
+  display: block;
+  width: 100%;
+  height: 190px;
+  aspect-ratio: 16 / 10;
+  object-fit: cover;
+  background: var(--gastronomia-verde-claro);
+}
+
+.tarjeta-gastronomia__figura figcaption {
+  position: absolute;
+  right: 10px;
+  bottom: 10px;
+  padding: 5px 8px;
+  border-radius: 6px;
+  background: rgba(21, 61, 48, .88);
+  color: var(--gastronomia-blanco);
+  font-size: .75rem;
+}
+
+.tarjeta-gastronomia__contenido {
+  display: flex;
+  flex: 1;
+  min-width: 0;
+  flex-direction: column;
+  padding: 18px;
+  overflow-wrap: anywhere;
+}
+
+.tarjeta-gastronomia__tipo {
+  align-self: flex-start;
+  margin: 0 0 10px;
+  padding: 6px 10px;
+  border-radius: 999px;
+  background: var(--gastronomia-verde-claro);
+  color: var(--gastronomia-verde);
+  font-size: .8rem;
+  font-weight: 700;
+}
+
+.tarjeta-gastronomia h3 {
+  margin: 0 0 10px;
+  color: var(--gastronomia-verde);
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 1.4rem;
+  line-height: 1.25;
+}
+
+.tarjeta-gastronomia__descripcion,
+.tarjeta-gastronomia__ubicacion {
+  margin: 0;
+  line-height: 1.6;
+}
+
+.tarjeta-gastronomia__descripcion {
+  color: var(--gastronomia-suave);
+}
+
+.tarjeta-gastronomia__ubicacion {
+  margin-top: auto;
+  padding-top: 16px;
+  font-size: .92rem;
+}
+
+.tarjeta-gastronomia__enlace {
+  align-self: flex-start;
+  min-height: 44px;
+  margin-top: 12px;
+  padding: 10px 0;
+  color: var(--gastronomia-turquesa);
+  font-size: .9rem;
+  font-weight: 700;
+  line-height: 1.5;
+  text-underline-offset: 3px;
+}
+
+.tarjeta-gastronomia__enlace:hover {
+  color: var(--gastronomia-verde);
+}
+
+.gastronomia-atribucion {
+  margin: 24px 0 0;
+  color: var(--gastronomia-suave);
+  font-size: .85rem;
+  line-height: 1.6;
+  overflow-wrap: anywhere;
+}
+
+.gastronomia-atribucion a {
+  color: var(--gastronomia-verde);
+  text-underline-offset: 3px;
+}
+
+.pagina-gastronomia a:focus-visible {
+  outline: 3px solid var(--gastronomia-dorado);
+  outline-offset: 4px;
+}
+
+@media (max-width: 480px) {
+  .gastronomia-hero__contenido {
+    width: calc(100% - 32px);
+    max-width: 1120px;
+    padding-block: 44px;
+  }
+
+  .gastronomia-catalogo {
+    width: calc(100% - 24px);
+    margin-block: 28px 36px;
+  }
+
+  .tarjeta-gastronomia__contenido {
+    padding: 18px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .pagina-gastronomia * {
+    scroll-behavior: auto;
+    transition: none;
+  }
+}
