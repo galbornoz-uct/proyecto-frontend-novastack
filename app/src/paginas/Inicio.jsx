@@ -10,14 +10,14 @@ import TarjetaEventos from "../components/TarjetaEventos.jsx";
 import BloqueInformativo from "../components/BloqueInformativo.jsx";
 import { enlaceSitio } from "../enlacesSitio.js";
 import "./Inicio.css";
+import { eventos as agenda } from "../datos/eventos.js";
 
-const eventos = [
-  { id: "mogekonmen", nombre: "Festival de Gastronomía Mapuche MOGEKONMEN",
-    informacion: "30 de octubre al 1 de noviembre de 2026 — Curarrehue, La Araucanía",
-    enlace: "https://temucotelevision.cl/web/2026/10/12/festival-de-gastronomia-mapuche-mogekonmen-regresa-a-kurarewe-el-30-y-31-de-octubre-y-1-de-noviembre/" },
-  { id: "exposofo", nombre: "EXPOSOFO 2026", informacion: "19 al 22 de noviembre de 2026 — Parque SOFO, Temuco", enlace: "https://exposofo.cl/" },
-  { id: "trekking", nombre: "Trekking Guiado", informacion: "Fecha por confirmar — Senderos de La Araucanía. Información oficial del evento pendiente de confirmación.", enlace: enlaceSitio("pages/eventos.html#evento-trekking") },
-];
+const eventos = agenda.map((evento) => ({
+  id: evento.id,
+  nombre: evento.nombre,
+  informacion: `${evento.enlace ? "Edición 2026 finalizada: " : ""}${evento.fecha} — ${evento.ubicacion}${evento.enlace ? "" : `. ${evento.estado}`}`,
+  enlace: evento.enlace || enlaceSitio(`pages/eventos.html#evento-${evento.id}`),
+}));
 
 export default function Inicio() {
   const { state } = useLocation();
@@ -86,7 +86,7 @@ export default function Inicio() {
         titulo="Explora la Araucanía"
       />
       <div className="inicio-distribucion">
-        <TarjetaEventos titulo="Próximos eventos" eventos={eventos} />
+        <TarjetaEventos titulo="Agenda de eventos" eventos={eventos} />
         <div className="inicio-mapa" id="mapa">
           <BuscadorUbicacion titulo="Mapa de La Araucanía" />
         </div>

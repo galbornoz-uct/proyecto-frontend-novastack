@@ -359,7 +359,7 @@ footer > p:last-child {
   .presentacion { padding: 90px 24px 80px; }
   .contenido-catalogo > * + * { margin-top: 48px; }
   .catalogo, .complementos { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px; }
-  .catalogo-rutas { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .catalogo-actividades { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .navegacion a { font-size: 15px; padding: 11px 15px; }
   .navegacion a::after { left: 15px; }
   .navegacion a:hover::after, .navegacion a:focus-visible::after { width: calc(100% - 30px); }
