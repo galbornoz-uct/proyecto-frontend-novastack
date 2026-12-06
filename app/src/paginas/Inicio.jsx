@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import { Link } from "react-router";
+import { Link, useLocation } from "react-router";
 import { API_URL } from "../api.js";
 import BannerPrincipal from "../components/BannerPrincipal.jsx";
 import ListaRutas from "../components/ListaRutas.jsx";
@@ -20,9 +20,25 @@ const eventos = [
 ];
 
 export default function Inicio() {
+  const { state } = useLocation();
   const [rutas, setRutas] = useState([]);
   const [cargando, setCargando] = useState(true);
   const [error, setError] = useState("");
+
+  useEffect(() => {
+    if (state?.scrollTo !== "mapa") {
+      return undefined;
+    }
+
+    const frame = window.requestAnimationFrame(() => {
+      document.getElementById("mapa")?.scrollIntoView({
+        behavior: "smooth",
+        block: "start",
+      });
+    });
+
+    return () => window.cancelAnimationFrame(frame);
+  }, [state]);
 
   useEffect(() => {
     const controlador = new AbortController();
