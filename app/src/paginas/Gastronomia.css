@@ -236,7 +236,7 @@
 }
 
 .pagina-gastronomia a:focus-visible {
-  outline: 3px solid var(--gastronomia-dorado);
+  outline: 3px solid #087f83;
   outline-offset: 4px;
 }
 

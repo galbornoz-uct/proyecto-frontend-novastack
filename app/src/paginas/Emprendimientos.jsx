@@ -78,9 +78,13 @@ export default function Emprendimientos() {
           Explora las diferentes zonas de La Araucanía donde se encuentran los
           emprendimientos locales.
         </p>
-        <a className="emprendimientos-mapa__enlace" href={`${import.meta.env.BASE_URL}#mapa`}>
+        <Link
+          className="emprendimientos-mapa__enlace"
+          to="/"
+          state={{ scrollTo: "mapa" }}
+        >
           Abrir el mapa funcional de EcoRuta
-        </a>
+        </Link>
       </section>
     </div>
   );
