@@ -184,6 +184,7 @@
 .emprendimientos-seccion__enlace a:hover,
 .emprendimientos-mapa__enlace:hover {
   background: var(--emprendimientos-verde);
+  color: #fff;
 }
 
 .emprendimientos-mapa {
