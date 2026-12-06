@@ -1,0 +1,9 @@
+html, body { background: transparent; }
+#root { min-height: 0; text-align: left; }
+#root > .buscador-ubicacion {
+  width: 100%; max-width: none; margin: 0; padding: 22px;
+  border: 0; border-radius: 0; box-shadow: none;
+  background: linear-gradient(145deg, #fff, #e8f4ef);
+}
+.buscador-ubicacion h2 { font-size: 24px; line-height: 1.25; }
+.buscador-ubicacion__mapa { height: 320px; }

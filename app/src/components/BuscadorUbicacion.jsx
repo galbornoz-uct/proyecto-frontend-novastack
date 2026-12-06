@@ -34,6 +34,12 @@ export default function BuscadorUbicacion({ titulo = "Ubicación de la ruta" }) 
   const envioPendiente = useRef(false);
 
   useEffect(() => {
+    mapa.current = L.map(contenedorMapa.current).setView([-38.7358908, -72.590538], 11);
+    L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png", {
+      maxZoom: 19,
+      attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">colaboradores de OpenStreetMap</a>',
+    }).addTo(mapa.current);
+
     const observador = new ResizeObserver(() => {
       if (contenedorMapa.current?.offsetWidth) {
         mapa.current?.invalidateSize();
@@ -55,14 +61,6 @@ export default function BuscadorUbicacion({ titulo = "Ubicación de la ruta" }) 
       marcador.current = null;
       mapa.current?.closePopup();
       return;
-    }
-
-    if (!mapa.current) {
-      mapa.current = L.map(contenedorMapa.current);
-      L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png", {
-        maxZoom: 19,
-        attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">colaboradores de OpenStreetMap</a>',
-      }).addTo(mapa.current);
     }
 
     const coordenadas = [resultado.latitud, resultado.longitud];
@@ -208,7 +206,6 @@ export default function BuscadorUbicacion({ titulo = "Ubicación de la ruta" }) 
       <div
         ref={contenedorMapa}
         className="buscador-ubicacion__mapa"
-        hidden={!resultado}
         role="region"
         aria-label={resultado ? `Mapa de ${resultado.nombre}` : "Mapa de ubicación"}
       />
