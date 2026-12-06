@@ -15,7 +15,7 @@
   --sombra: 0 8px 24px rgba(21, 61, 48, 0.12);
 }
 
-.vista-explorar * { 
+.vista-explorar * {
     box-sizing: border-box;
 }
 

@@ -152,7 +152,7 @@ export default function Explorar() {
         </div>
       </section>
     </div>
-  
+
     </div>
   );
 }
