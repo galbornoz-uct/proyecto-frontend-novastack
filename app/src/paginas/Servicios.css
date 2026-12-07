@@ -1,0 +1,64 @@
+/* Contenido de Servicios; encabezado y footer usan sus hojas compartidas. */
+.pagina-servicios {
+    --verde: #21533f;
+    --verde-oscuro: #153d30;
+    --crema: #fff9ef;
+    --turquesa: #087f83;
+    --dorado: #f2be62;
+    background: var(--crema);
+    color: #24382f;
+    font: 1rem/1.65 Arial, Helvetica, sans-serif;
+    overflow-wrap: anywhere;
+    text-align: left;
+}
+.pagina-servicios, .pagina-servicios * { box-sizing: border-box; }
+.pagina-servicios h1, .pagina-servicios h2, .pagina-servicios h3 {
+    font-family: Georgia, "Times New Roman", serif;
+    line-height: 1.2;
+    letter-spacing: normal;
+    margin: 0 0 16px;
+}
+.pagina-servicios p { margin: 0 0 12px; }
+.pagina-servicios h2 { color: var(--verde-oscuro); font-size: clamp(25px, 3vw, 34px); }
+.pagina-servicios h3 { color: var(--verde-oscuro); font-size: 23px; }
+.pagina-servicios a:focus-visible,
+.pagina-servicios .seccion-servicios:focus-visible { outline: 3px solid var(--turquesa); outline-offset: 5px; }
+.pagina-servicios .banner-servicios {
+    padding: clamp(44px, 6vw, 80px) max(20px, calc((100% - 1160px) / 2));
+    background: radial-gradient(ellipse at top right, #326954, transparent 65%), linear-gradient(120deg, #153d30, #21533f);
+    color: white;
+    border-bottom: 4px solid var(--dorado);
+}
+.pagina-servicios .banner-servicios h1 { color: white; font-size: clamp(36px, 5vw, 58px); }
+.pagina-servicios .banner-servicios p { max-width: 660px; font-size: 18px; }
+.pagina-servicios .accesos-servicios { display: flex; flex-wrap: wrap; gap: 14px; margin-top: 28px; }
+.pagina-servicios .accesos-servicios a {
+    padding: 12px 18px; border-radius: 10px; background: var(--dorado); color: var(--verde-oscuro);
+    font-weight: bold; text-decoration: none;
+}
+.pagina-servicios .accesos-servicios a:focus-visible { outline-color: white; }
+.pagina-servicios a:hover { text-decoration: underline; text-underline-offset: 4px; }
+.pagina-servicios .seccion-servicios {
+    width: min(1160px, calc(100% - 40px)); margin: 44px auto; scroll-margin-top: 150px;
+}
+.pagina-servicios .aviso { padding: 16px; background: #e4f1e6; border-left: 4px solid var(--verde); border-radius: 8px; }
+.pagina-servicios .tarjetas-servicios { display: grid; grid-template-columns: minmax(0, 1fr); gap: 22px; margin-top: 24px; }
+.pagina-servicios .tarjetas-servicios article {
+    min-width: 0; padding: 24px; background: white; border: 1px solid #d5e1d6;
+    border-top: 4px solid var(--verde); border-radius: 16px; box-shadow: 0 5px 18px rgb(21 61 48 / 6%);
+}
+.pagina-servicios #transporte article { border-top-color: var(--turquesa); }
+.pagina-servicios .ejemplo-servicio { font-size: .85rem; font-weight: bold; color: #52665d; }
+.pagina-servicios .pendiente-servicio { padding: 12px; background: var(--crema); border-radius: 8px; }
+.pagina-servicios .consejos-servicios { margin-top: 24px; padding: 24px; background: #e4f1e6; border-radius: 16px; }
+.pagina-servicios .consejos-servicios ul { margin: 0; padding-left: 20px; }
+.pagina-servicios li + li { margin-top: 10px; }
+.pagina-servicios #gastronomia { padding: clamp(24px, 4vw, 36px); border: 1px solid #d5e1d6; border-radius: 16px; background: #e4f1e6; }
+.pagina-servicios .enlace-gastronomia {
+    display: inline-block; max-width: 100%; padding: 14px 24px; margin-top: 12px;
+    color: white; background: var(--verde); border-radius: 10px; font-weight: bold; text-decoration: none;
+}
+.pagina-servicios .enlace-gastronomia:hover { background: var(--verde-oscuro); text-decoration: underline; }
+@media (min-width: 768px) {
+    .pagina-servicios .tarjetas-servicios { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
