@@ -1,0 +1,267 @@
+/* Adaptación aislada del CSS del HTML original. */
+/* COLORES Y BASE - CELULAR (MOBILE FIRST) */
+.vista-explorar{
+    --verde: #21533f;
+  --verde-oscuro: #153d30;
+  --verde-claro: #e4f1e6;
+  --turquesa: #087f83;
+  --cafe: #92591f;
+  --dorado: #f2be62;
+  --crema: #fff9ef;
+  --blanco: #fff;
+  --texto: #24382f;
+  --texto-suave: #52665d;
+  --borde: #e7e5dd;
+  --sombra: 0 8px 24px rgba(21, 61, 48, 0.12);
+}
+
+.vista-explorar * {
+    box-sizing: border-box;
+}
+
+.vista-explorar {
+     margin: 0;
+  background: var(--crema);
+  color: var(--texto);
+  font-family: "Inter", "Segoe UI", Arial, sans-serif;
+  line-height: 1.5;
+}
+
+.vista-explorar h1,
+.vista-explorar h2,
+.vista-explorar h3,
+.vista-explorar p{
+    margin-top: 0;
+}
+
+.vista-explorar h1,
+.vista-explorar h2 {
+    color: var(--verde-oscuro);
+    font-family: Georgia, 'Times New Roman', Times, serif;
+    line-height: 1.2;
+}
+
+.vista-explorar h1 {
+  font-size: clamp(2rem, 6vw, 3.5rem);
+}
+
+.vista-explorar h2 {
+  font-size: clamp(1.5rem, 4vw, 2rem);
+}
+
+.vista-explorar h3 {
+  line-height: 1.35;
+}
+
+.vista-explorar a {
+  color: var(--verde);
+  text-underline-offset: 0.2em;
+}
+
+.vista-explorar a:hover {
+  text-decoration-thickness: 2px;
+}
+
+/*accesibilidad*/
+.vista-explorar a:focus-visible {
+    outline: 3px solid var(--verde-oscuro);
+    outline-offset: 4px;
+    box-shadow: 0 0 0 7px var(--blanco);
+}
+
+
+
+/* Encabezado y navegación */
+.vista-explorar .encabezado {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+  padding: 12px 16px;
+  background: var(--crema);
+  border-bottom: 1px solid var(--borde);
+}
+
+.vista-explorar .accesos {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.5rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+/* Botones */
+.vista-explorar .boton {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 2.75rem;
+  padding: 0.75rem 1rem;
+  border: 2px solid var(--verde);
+  border-radius: 0.6rem;
+  background: var(--verde);
+  color: var(--blanco);
+  font-weight: 700;
+  text-align: center;
+  text-decoration: none;
+  transition: transform 0.2s ease, box-shadow 0.2s ease,
+    background-color 0.2s ease, border-color 0.2s ease;
+}
+
+.vista-explorar .boton:hover,
+.vista-explorar .boton:focus-visible {
+  border-color: var(--verde-oscuro);
+  background: var(--verde-oscuro);
+  transform: translateY(-3px);
+}
+
+.vista-explorar .boton:hover {
+  box-shadow: 0 6px 16px rgba(21, 61, 48, 0.22);
+}
+
+.vista-explorar .boton:active {
+  transform: translateY(0) scale(0.98);
+}
+
+.vista-explorar .boton-secundario {
+  background: var(--blanco);
+  color: var(--verde);
+}
+
+.vista-explorar .boton-secundario:hover {
+  color: var(--blanco);
+}
+
+/* Pie de página */
+
+
+/* Portada */
+.vista-explorar .presentacion {
+  padding: 56px 16px 72px;
+  background: linear-gradient(90deg, rgba(10,40,30,.92), rgba(10,40,30,.62)), url("/img/lugares/parque-nacional.png") center 40% / cover;
+  color: var(--blanco);
+}
+.vista-explorar .presentacion-contenido { max-width: 1152px; margin: 0 auto; }
+.vista-explorar .presentacion h1 {
+  max-width: 22ch;
+  margin-bottom: 20px;
+  font-size: clamp(2rem, 5vw, 3.4rem);
+  line-height: 1.15;
+  color: var(--blanco);
+  text-shadow: 0 2px 8px rgba(0, 0, 0, .28);
+}
+.vista-explorar .presentacion h1::after {
+  content: "";
+  display: block;
+  width: 72px;
+  height: 4px;
+  margin-top: 18px;
+  border-radius: 4px;
+  background: var(--dorado);
+}
+.vista-explorar .presentacion-contenido > p:not(.etiqueta) { max-width: 58ch; margin-bottom: 0; color: #e6efe9; font-size: 1.1rem; }
+.vista-explorar .etiqueta { color: var(--turquesa); font-size: .8rem; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; }
+.vista-explorar .presentacion .etiqueta { margin-bottom: 12px; color: var(--dorado); }
+.vista-explorar .encabezado { border-bottom: 3px solid var(--dorado); }
+.vista-explorar .accesos { justify-content: flex-start; margin-top: 28px; }
+.vista-explorar .presentacion .accesos { display: grid; grid-template-columns: minmax(0, 1fr); gap: 10px; }
+.vista-explorar .presentacion .accesos .boton { width: 100%; }
+.vista-explorar .boton-dorado { color: var(--verde-oscuro); background: var(--dorado); border-color: var(--dorado); }
+.vista-explorar .boton-dorado:hover, .vista-explorar .boton-dorado:focus-visible { background: var(--crema); border-color: var(--crema); }
+.vista-explorar .boton-claro { background: rgba(10, 40, 30, .35); border-color: #dbe8e1; }
+
+/* Catálogo */
+.vista-explorar .contenido-catalogo { position: relative; max-width: 1200px; margin: -28px auto 48px; padding: 0 16px; }
+.vista-explorar .contenido-catalogo > * + * { margin-top: 40px; }
+.vista-explorar .contenido-catalogo section[id] { scroll-margin-top: 96px; }
+.vista-explorar .aviso { padding: 16px 20px; background: var(--blanco); border-left: 4px solid var(--dorado); border-radius: 12px; box-shadow: var(--sombra); color: var(--texto-suave); font-size: .92rem; }
+.vista-explorar .aviso p { margin: 0; }
+.vista-explorar .aviso strong { color: var(--verde-oscuro); }
+
+/* Encabezado de cada sección */
+.vista-explorar .cabecera-seccion { max-width: 65ch; margin-bottom: 24px; }
+.vista-explorar .cabecera-seccion .etiqueta { margin-bottom: 6px; }
+.vista-explorar .cabecera-seccion h2 { margin-bottom: 8px; }
+.vista-explorar .cabecera-seccion p:last-child { margin-bottom: 0; color: var(--texto-suave); }
+
+/* Tarjetas */
+.vista-explorar .catalogo, .vista-explorar .complementos, .vista-explorar .pasos { display: grid; grid-template-columns: minmax(0, 1fr); gap: 20px; }
+.vista-explorar .catalogo-breve { margin: 0; padding: 0; list-style: none; }
+.vista-explorar .tarjeta, .vista-explorar .panel { min-width: 0; padding: 24px; border-radius: 16px; background: var(--blanco); box-shadow: var(--sombra); overflow-wrap: break-word; }
+.vista-explorar .tarjeta { display: flex; flex-direction: column; border-top: 5px solid var(--turquesa); }
+.vista-explorar .tarjeta .etiqueta { margin-bottom: 6px; }
+.vista-explorar .tarjeta h3 { margin-bottom: 8px; color: var(--verde-oscuro); font-family: Georgia, "Times New Roman", serif; font-size: 1.4rem; }
+.vista-explorar .tarjeta p:last-child { margin-bottom: 0; }
+.vista-explorar .ubicacion { color: var(--texto-suave); font-size: .95rem; }
+.vista-explorar .tarjeta-breve { padding: 20px 24px; }
+.vista-explorar .tarjeta-breve h3 { font-size: 1.25rem; }
+.vista-explorar .tarjeta-breve p:last-child { color: var(--texto-suave); }
+.vista-explorar .tarjeta-ruta { border-top-color: var(--cafe); }
+
+/* Información pendiente (discreta) */
+.vista-explorar .pendiente { margin-top: auto; padding-top: 14px; border-top: 1px solid var(--borde); color: var(--texto-suave); font-size: .85rem; }
+.vista-explorar .estado { display: inline-block; margin-right: 6px; padding: 2px 8px; border: 1px solid var(--dorado); border-radius: 999px; background: var(--crema); color: var(--cafe); font-size: .75rem; font-weight: 700; }
+.vista-explorar .enlace-seccion { margin: 24px 0 0; }
+.vista-explorar .otras-actividades { margin: 20px 0 0; padding: 16px 20px; border-radius: 12px; background: var(--verde-claro); }
+
+/* Prepara tu próxima salida */
+.vista-explorar .panel { border-top: 5px solid var(--dorado); }
+.vista-explorar .panel h2 { font-size: 1.5rem; }
+.vista-explorar .panel-pasos .etiqueta { margin-bottom: 6px; }
+.vista-explorar .panel-pasos h2 { margin-bottom: 20px; }
+.vista-explorar .pasos { margin: 0; padding: 0; list-style: none; counter-reset: paso; }
+.vista-explorar .pasos li { position: relative; min-width: 0; padding: 20px 16px 16px 64px; background: var(--crema); border-radius: 12px; counter-increment: paso; }
+.vista-explorar .pasos li::before { content: counter(paso); position: absolute; top: 18px; left: 16px; display: grid; place-items: center; width: 32px; height: 32px; border-radius: 50%; background: var(--verde); color: var(--blanco); font-weight: 700; }
+.vista-explorar .pasos h3 { margin-bottom: 6px; color: var(--verde-oscuro); }
+.vista-explorar .pasos p { margin-bottom: 0; }
+
+/* Recursos complementarios */
+.vista-explorar .complementos .panel { display: flex; flex-direction: column; border-top-width: 3px; }
+.vista-explorar .complementos h3 { margin-bottom: 10px; color: var(--verde-oscuro); font-family: Georgia, "Times New Roman", serif; font-size: 1.25rem; }
+.vista-explorar .complementos ul { margin: 0 0 12px; padding-left: 20px; }
+.vista-explorar .complementos a { margin-top: auto; }
+.vista-explorar .complementos a, .vista-explorar .pasos a { display: inline-block; padding-block: 8px; font-weight: 600; }
+
+/* TABLET - DESDE 700PX */
+@media (min-width: 700px) {
+  .vista-explorar .encabezado { flex-direction: row; justify-content: space-between; padding: 14px 28px; }
+  .vista-explorar .presentacion { padding: 80px 24px 72px; }
+  .vista-explorar .presentacion .accesos { display: flex; flex-wrap: wrap; gap: 12px; }
+  .vista-explorar .presentacion .accesos .boton { width: auto; }
+  .vista-explorar .contenido-catalogo { padding: 0 24px; }
+  .vista-explorar .catalogo { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .vista-explorar .pasos { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
+
+/* Anclas: el menú compartido ocupa dos líneas entre 768 y 1099px */
+@media (min-width: 768px) and (max-width: 1099.98px) {
+  .vista-explorar .contenido-catalogo section[id] { scroll-margin-top: 132px; }
+}
+
+/* Tablet: la tercera tarjeta ocupa la fila completa */
+@media (min-width: 700px) and (max-width: 1099.98px) {
+  .vista-explorar .catalogo > :last-child:nth-child(odd) { grid-column: 1 / -1; }
+}
+
+/* COMPUTADOR - DESDE 1100PX */
+@media (min-width: 1100px) {
+  .vista-explorar .encabezado { padding-inline: 48px; }
+  .vista-explorar .presentacion { padding: 90px 24px 80px; }
+  .vista-explorar .contenido-catalogo > * + * { margin-top: 48px; }
+  .vista-explorar .catalogo, .vista-explorar .complementos { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px; }
+  .vista-explorar .catalogo-actividades { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+
+/* Movimiento reducido */
+@media (prefers-reduced-motion: reduce) {
+  .vista-explorar .boton { transition: none; }
+  .vista-explorar .boton:hover, .vista-explorar .boton:focus-visible, .vista-explorar .boton:active { transform: none; }
+}
+
+.vista-explorar { line-height: 1.5; text-align: left; }
+.vista-explorar *, .vista-explorar *::before, .vista-explorar *::after { box-sizing: border-box; }
+.vista-explorar [id] { scroll-margin-top: 12rem; }
+.vista-explorar a, .vista-explorar button { min-height: 44px; }
+.vista-explorar a:focus-visible, .vista-explorar button:focus-visible { outline: 3px solid #087f83; outline-offset: 3px; }

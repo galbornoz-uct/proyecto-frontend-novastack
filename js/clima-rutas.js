@@ -20,6 +20,8 @@ function describirCielo(codigo) {
         return "Nieve";
     } else if (codigo >= 80 && codigo <= 82) {
         return "Chubascos";
+    } else if (codigo === 85 || codigo === 86) {
+        return "Chubascos de nieve";
     } else if (codigo >= 95 && codigo <= 99) {
         return "Tormenta";
     }
@@ -33,7 +35,7 @@ function mostrarAviso(clima, aviso) {
     } else if (clima.wind_speed_10m > 40) {
         aviso.textContent = "Viento fuerte: evita los miradores.";
     } else {
-        aviso.textContent = "Condiciones meteorológicas favorables.";
+        aviso.textContent = "Confirma las condiciones de acceso antes de salir.";
     }
 
     aviso.hidden = false;
@@ -43,6 +45,16 @@ async function cargarClima(lat, lon, tarjeta) {
     const widget = tarjeta.querySelector(".clima-ruta");
 
     if (!widget) return;
+
+    if (!widget.querySelector(".clima-fuente")) {
+        const fuente = document.createElement("p");
+        fuente.className = "clima-fuente";
+        const enlace = document.createElement("a");
+        enlace.href = "https://open-meteo.com/";
+        enlace.textContent = "Open-Meteo";
+        fuente.append("Datos de ", enlace, ".");
+        widget.append(fuente);
+    }
 
     const estado = widget.querySelector(".clima-estado");
     const temperatura = widget.querySelector(".clima-temperatura");

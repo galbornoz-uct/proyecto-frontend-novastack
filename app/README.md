@@ -57,3 +57,36 @@ En desarrollo, los enlaces a las páginas HTML abren el sitio publicado. En
 producción utilizan la ruta del proyecto en GitHub Pages. El aviso de publicación
 y las limitaciones de la API propia siguen aplicando. `npm run build` actualiza
 `aplicacion/` con el diseño React; la portada HTML conserva su contenido estático.
+
+## Entrega de Lugares, Explorar y Eventos
+
+Las páginas exportan por defecto `Lugares`, `Explorar` y `Eventos` desde
+`src/paginas/`. Están preparadas para `/lugares`, `/explorar` y `/eventos`.
+La integración de las tres rutas en `App.jsx`, menú y buscador corresponde al
+encargo de integración de Carlos; esta entrega no modifica esos archivos.
+Los enlaces a Clima y Servicios conservan temporalmente el HTML publicado
+hasta disponer de sus vistas React. El enlace de Emprendimientos espera la
+ruta `/emprendimientos` de la integración del PR #64.
+
+Lugares conserva las cuatro fichas, imágenes y coordenadas del HTML. Cada ficha
+consulta Open-Meteo con su propio `useEffect`, carga, error, validación de la
+respuesta, cancelación y tiempo límite de 15 segundos. La geolocalización se
+solicita únicamente al pulsar «Usar mi ubicación»; las distancias son en línea
+recta y la posición no se guarda ni se envía a Open-Meteo. Las consultas de clima
+utilizan las coordenadas públicas de cada lugar.
+
+`Explorar` conserva los identificadores de sus secciones. Sus accesos internos
+usan `state.scrollTo` para desplazarse sin confundir las anclas con las rutas de
+HashRouter. Inicio ya interpreta `state.scrollTo: "mapa"` para el acceso al mapa.
+`datos/eventos.js` comparte la agenda entre Inicio y Eventos. Las ediciones de
+octubre/noviembre de 2026 se identifican como finalizadas; el trekking conserva
+su fecha y datos oficiales pendientes. No se inventan convocatorias ni rutas.
+
+Se verificaron las tres vistas mediante rutas temporales retiradas antes del
+commit: escritorio y 375 px sin desbordamiento horizontal, imágenes locales,
+enlaces identificables, foco con Tab y desplazamiento de secciones. Con datos
+simulados se probaron orden por cercanía, permiso denegado, geolocalización no
+disponible/agotada y error meteorológico total y en una ficha sin ocultar las
+otras. También se comprobó la respuesta real de Open-Meteo en las cuatro fichas.
+Lint conserva dos advertencias anteriores y no presenta errores. El build de
+prueba usó una carpeta temporal; `aplicacion/` se generará al integrar la entrega.
