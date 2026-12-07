@@ -13,6 +13,7 @@ export default defineConfig({
       input: {
         principal: fileURLToPath(new URL('./index.html', import.meta.url)),
         mapa: fileURLToPath(new URL('./mapa.html', import.meta.url)),
+        clima: fileURLToPath(new URL('./clima.html', import.meta.url)),
       },
     },
   },

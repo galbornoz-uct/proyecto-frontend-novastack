@@ -109,6 +109,7 @@
 }
 
 .buscador-resultados {
+  box-sizing: border-box;
   position: absolute; top: calc(100% + 8px); left: 0; width: 100%;
   max-height: min(50vh, 360px); overflow-y: auto; overflow-wrap: anywhere;
   padding: 12px; background: var(--blanco); color: var(--verde-oscuro);
@@ -117,6 +118,7 @@
 .buscador-resultados ul { padding: 0; margin: 0; list-style: none; }
 .buscador-resultados a { display: block; padding: 12px; color: var(--verde-oscuro); border-radius: 8px; text-decoration: none; }
 .buscador-resultados a:hover { background: var(--verde-claro); }
+.buscador-resultados a:focus-visible, .buscador-cerrar:focus-visible { outline: 3px solid #087f83; outline-offset: -3px; }
 .buscador-resultados strong, .buscador-resultados small { display: block; }
 .buscador-resultados small { margin-top: 4px; line-height: 1.5; }
 .buscador-resultados p { font-size: 14px; line-height: 1.5; }

@@ -1,25 +1,7 @@
-import { useEffect } from "react";
-import { Link, useLocation } from "react-router";
-import { enlaceSitio } from "../enlacesSitio.js";
+import EnlaceExplorar from "../components/EnlaceContenido.jsx";
 import "./Explorar.css";
 
-function EnlaceExplorar({ href, children, ...props }) {
-  const { pathname } = useLocation();
-  if (href.startsWith("#")) return <Link to={pathname} state={{ scrollTo: href.slice(1) }} {...props}>{children}</Link>;
-  if (href === "lugares.html") return <Link to="/lugares" {...props}>{children}</Link>;
-  if (href === "emprendimientos.html") return <Link to="/emprendimientos" {...props}>{children}</Link>;
-  if (href === "../aplicacion/#/rutas") return <Link to="/rutas" {...props}>{children}</Link>;
-  if (href === "../index.html#mapa") return <Link to="/" state={{ scrollTo: "mapa" }} {...props}>{children}</Link>;
-  return <a href={enlaceSitio("pages/" + href)} {...props}>{children}</a>;
-}
-
 export default function Explorar() {
-  const { state, key } = useLocation();
-  useEffect(() => {
-    if (!state?.scrollTo) return undefined;
-    const frame = requestAnimationFrame(() => document.getElementById(state.scrollTo)?.scrollIntoView({ block: "start" }));
-    return () => cancelAnimationFrame(frame);
-  }, [state, key]);
   return (
     <div className="vista-explorar">
 

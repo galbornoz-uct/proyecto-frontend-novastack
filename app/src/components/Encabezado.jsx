@@ -1,6 +1,5 @@
 import { useRef, useState } from "react";
 import { Link, NavLink } from "react-router";
-import { enlaceSitio } from "../enlacesSitio.js";
 import "./Encabezado.css";
 
 // Vistas de la app React (contrato del Laboratorio 07).
@@ -9,14 +8,15 @@ const enlaces = [
   { texto: "Inicio", ruta: "/" },
   { texto: "Rutas", ruta: "/rutas" },
   { texto: "Proponer ruta", ruta: "/proponer-ruta" },
-];
-
-const paginasEstaticas = [
-  { texto: "Lugares de interés", pagina: "pages/lugares.html" },
-  { texto: "Clima", pagina: "pages/clima.html" },
-  { texto: "Eventos", pagina: "pages/eventos.html" },
-  { texto: "Explorar", pagina: "pages/explorar.html" },
-  { texto: "Guías de viaje", pagina: "pages/guias.html" },
+  { texto: "Mapa", ruta: "/#mapa" },
+  { texto: "Lugares de interés", ruta: "/lugares" },
+  { texto: "Clima", ruta: "/clima" },
+  { texto: "Eventos", ruta: "/eventos" },
+  { texto: "Explorar", ruta: "/explorar" },
+  { texto: "Guías de viaje", ruta: "/guias" },
+  { texto: "Servicios", ruta: "/servicios" },
+  { texto: "Emprendimientos", ruta: "/emprendimientos" },
+  { texto: "Gastronomía", ruta: "/gastronomia" },
 ];
 
 export default function Encabezado() {
@@ -50,17 +50,11 @@ export default function Encabezado() {
           {enlaces.map(({ texto, ruta }) => (
             <li key={ruta}>
               {/* "end" en Inicio: "/" no debe quedar activo en /rutas */}
-              <NavLink to={ruta} end={ruta === "/"}>
-                {texto}
-              </NavLink>
+              {ruta.includes("#") ? <Link to={ruta}>{texto}</Link> :
+                <NavLink to={ruta} end={ruta === "/"}>{texto}</NavLink>}
             </li>
           ))}
 
-          {paginasEstaticas.map(({ texto, pagina }) => (
-            <li key={pagina}>
-              <a href={enlaceSitio(pagina)}>{texto}</a>
-            </li>
-          ))}
         </ul>
       </nav>
     </header>

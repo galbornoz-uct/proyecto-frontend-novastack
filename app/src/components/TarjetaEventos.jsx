@@ -1,6 +1,6 @@
 
 import "./TarjetaEventos.css";
-import { enlaceSitio } from "../enlacesSitio.js";
+import EnlaceContenido from "./EnlaceContenido.jsx";
 
 export default function TarjetaEventos({ titulo, eventos = [] }) {
   const listaEventos = Array.isArray(eventos) ? eventos : [];
@@ -18,9 +18,9 @@ export default function TarjetaEventos({ titulo, eventos = [] }) {
               {evento.informacion && (
                 <p>
                   {evento.enlace ? (
-                    <a href={evento.enlace}>
+                    <EnlaceContenido href={evento.enlace}>
                       {evento.informacion}
-                    </a>
+                    </EnlaceContenido>
                   ) : (
                     evento.informacion
                   )}
@@ -35,12 +35,12 @@ export default function TarjetaEventos({ titulo, eventos = [] }) {
         </p>
       )}
 
-      <a
+      <EnlaceContenido
         className="tarjeta-eventos__ver-todos"
-        href={enlaceSitio("pages/eventos.html")}
+        href="pages/eventos.html"
       >
         Ver todos los eventos
-      </a>
+      </EnlaceContenido>
     </article>
   );
 }
