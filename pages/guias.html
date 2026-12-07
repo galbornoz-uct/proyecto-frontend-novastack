@@ -1,23 +1,12 @@
-
-<!--
-  Página: Guías turísticos - EcoRuta Temuco
-
-  Este HTML está destinado a mostrar los guías turísticos
-  disponibles en La Araucanía, indicando las zonas donde
-  trabajan, los recorridos que ofrecen, las actividades,
-  la duración de los recorridos y sus datos de contacto.
-
-  También permitirá consultar las ubicaciones de los
-  recorridos mediante el mapa turístico.
--->
-
 <!DOCTYPE html>
 <html lang="es">
 
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Guías turísticos - EcoRuta Temuco</title>
+  <meta name="description" content="Prepara tu visita a La Araucanía: planificación del destino, consulta del clima y turismo responsable. Consulta la disponibilidad de guías en EcoRuta.">
+  <title>Guías de viaje | EcoRuta Temuco</title>
+    <link rel="stylesheet" href="../css/guias.css">
     <link rel="stylesheet" href="../css/navegacion.css">
     <link rel="stylesheet" href="../css/distribucion.css">
     <link rel="stylesheet" href="../css/footer.css">
@@ -44,56 +33,77 @@
         </nav>
     </header>
 
-  <main>
-
-    <section>
-      <h1>Guías turísticos de La Araucanía</h1>
-      <p>
-        Encuentra guías turísticos que ofrecen
-        recorridos por diferentes zonas de la región.
-      </p>
+  <main class="pagina-guias">
+    <section class="banner-guias" aria-labelledby="titulo-guias">
+      <div class="guias-contenedor">
+        <p class="guias-etiqueta">EcoRuta · La Araucanía</p>
+        <h1 id="titulo-guias">Guías de viaje</h1>
+        <p class="guias-bajada">Tu próxima visita empieza con una buena preparación.</p>
+        <p>Elige tu destino, revisa el clima y descubre cómo disfrutar la región cuidando su naturaleza y sus comunidades.</p>
+        <a class="guias-boton" href="#prepara-visita">Prepara tu visita</a>
+      </div>
     </section>
 
-    <section>
-      <h2>Guías turísticos disponibles</h2>
+    <div class="guias-contenedor guias-contenido">
+      <section class="guias-estado" aria-labelledby="estado-guias">
+        <p class="guias-etiqueta">Guías turísticos</p>
+        <h2 id="estado-guias">Actualmente no hay guías registrados</h2>
+        <p>EcoRuta aún no cuenta con fichas de guías turísticos. Mientras tanto, puedes usar estas orientaciones para preparar tu visita a La Araucanía.</p>
+      </section>
 
-      <article>
-        <h3>Nombre del guía (por definir)</h3>
+      <section id="prepara-visita" class="guias-preparacion" aria-labelledby="titulo-preparacion">
+        <p class="guias-etiqueta">Antes de salir</p>
+        <h2 id="titulo-preparacion">Prepara tu visita a La Araucanía</h2>
+        <p>Ten en cuenta estos tres aspectos al organizar tu viaje.</p>
+        <div class="guias-tarjetas">
+          <article class="guias-tarjeta">
+            <span class="guias-numero" aria-hidden="true">01</span>
+            <h3>Planificación del destino</h3>
+            <p>Elige los lugares que quieres conocer según tu tiempo, intereses y necesidades de accesibilidad.</p>
+            <ul>
+              <li>Confirma horarios, tarifas, reservas y condiciones de acceso con la administración de cada lugar.</li>
+              <li>Organiza el transporte de ida y regreso, y deja margen para los traslados.</li>
+              <li>Guarda la información necesaria para consultarla si no tienes conexión.</li>
+            </ul>
+            <a href="explorar.html">Explorar destinos</a>
+          </article>
 
-        <p>Zona: Por definir</p>
-        <p>Recorrido: Por definir</p>
-        <p>Actividad: Por definir</p>
-        <p>Duración: Por definir</p>
-        <p>Contacto: Por definir</p>
-      </article>
+          <article class="guias-tarjeta">
+            <span class="guias-numero" aria-hidden="true">02</span>
+            <h3>Consulta del clima</h3>
+            <p>Revisa un pronóstico actualizado para el lugar y la fecha de tu visita, y vuelve a consultarlo antes de salir.</p>
+            <ul>
+              <li>Comprueba la temperatura, la lluvia y el viento en una fuente meteorológica oficial.</li>
+              <li>Prepara ropa por capas, protección para la lluvia y calzado adecuado para la actividad.</li>
+              <li>Adapta tus planes a las condiciones y revisa los avisos de la administración del destino.</li>
+            </ul>
+            <p class="guias-nota">La sección Clima de EcoRuta muestra datos de ejemplo; no es un pronóstico actualizado.</p>
+            <a href="clima.html">Ver sección Clima (datos de ejemplo)</a>
+          </article>
 
-    </section>
+          <article class="guias-tarjeta">
+            <span class="guias-numero" aria-hidden="true">03</span>
+            <h3>Turismo responsable</h3>
+            <p>Cuida los espacios que visitas y respeta a quienes viven en ellos.</p>
+            <ul>
+              <li>Lleva tus residuos de regreso, usa una botella reutilizable y evita dejar huellas de tu visita.</li>
+              <li>Sigue los senderos habilitados y la señalización; no alimentes animales ni extraigas plantas.</li>
+              <li>Respeta las normas sobre el uso del fuego y las indicaciones de cada recinto.</li>
+              <li>Respeta las costumbres locales y pide permiso antes de fotografiar a personas o ingresar a espacios comunitarios.</li>
+            </ul>
+          </article>
+        </div>
+      </section>
 
-    <section>
-      <h2>Zonas de recorrido</h2>
-
-      <ul>
-        <li>Temuco</li>
-        <li>Pucón</li>
-        <li>Villarrica</li>
-        <li>Melipeuco</li>
-        <li>Parque Nacional Conguillío</li>
-      </ul>
-    </section>
-
-    <section>
-      <h2>Ubicación de los recorridos</h2>
-
-      <p>
-        Consulta las zonas turísticas disponibles
-        en nuestro mapa.
-      </p>
-
-      <a href="explorar.html#mapa">
-        Ver mapa turístico
-      </a>
-    </section>
-
+      <section class="guias-mapa" aria-labelledby="titulo-mapa">
+        <div>
+          <p class="guias-etiqueta">Sigue explorando</p>
+          <h2 id="titulo-mapa">El mapa de EcoRuta</h2>
+          <p>Visita la sección del mapa en Inicio. El mapa interactivo está anunciado como próximamente disponible.</p>
+        </div>
+        <a class="guias-boton" href="../index.html#mapa">Ir al mapa de Inicio</a>
+      </section>
+    </div>
   </main>
 
   <footer class="footer-principal">

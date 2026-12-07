@@ -39,65 +39,91 @@
         </nav>
     </header>
 
-  <main>
+  <main class="pagina-servicios">
     <section class="banner-servicios">
       <h1>Servicios para tu viaje</h1>
-      <p>Encuentra opciones de alojamiento y transporte para recorrer La Araucanía.</p>
+      <p>Prepara tu estadía, organiza tus traslados y descubre la gastronomía local.</p>
+          <nav aria-label="Secciones de servicios" class="accesos-servicios">
+        <a href="#alojamiento">Alojamiento</a>
+        <a href="#transporte">Transporte</a>
+        <a href="#gastronomia">Gastronomía local</a>
+      </nav>
     </section>
 
-    <section class="seccion-servicios" id="alojamiento">
-      <h2>Alojamiento</h2>
-      <p>Descubre lugares donde hospedarte durante tu visita.</p>
-      <p class="aviso">Los siguientes alojamientos son ejemplos ficticios.</p>
+    <section class="seccion-servicios" id="alojamiento" aria-labelledby="titulo-alojamiento">
+      <h2 id="titulo-alojamiento">Alojamiento</h2>
+      <p>Compara tipos de alojamiento según tu presupuesto, necesidades de accesibilidad y forma de viajar.</p>
+      <p class="aviso">Los siguientes alojamientos son ejemplos ilustrativos ficticios, no establecimientos verificados ni ofertas de reserva.</p>
 
       <div class="tarjetas-servicios">
         <article>
+          <p class="ejemplo-servicio">Ejemplo ilustrativo · Ficticio</p>
           <h3>Hostal Bosque Sur</h3>
-          <p>Ubicación: Temuco, La Araucanía</p>
-          <p>Servicio: Habitaciones privadas y compartidas.</p>
-          <p>Precio referencial: $25.000 a $45.000 CLP por noche</p>
-          <p>Contacto: Por definir</p>
+          <p>Ubicación del ejemplo: Temuco, La Araucanía</p>
+          <p>Servicio ilustrativo: Habitaciones privadas y compartidas.</p>
+          <p class="pendiente-servicio">Tarifa real: pendiente de verificación. No se publica un precio confirmado.</p>
+          <p>Contacto y dirección: pendientes de verificación; no disponibles.</p>
         </article>
 
         <article>
+          <p class="ejemplo-servicio">Ejemplo ilustrativo · Ficticio</p>
           <h3>Cabañas del Lago</h3>
-          <p>Ubicación: Villarrica, La Araucanía</p>
-          <p>Servicio: Cabañas familiares con cocina equipada.</p>
-          <p>Precio referencial: $50.000 a $85.000 CLP por noche</p>
-          <p>Contacto: Por definir</p>
+          <p>Ubicación del ejemplo: Villarrica, La Araucanía</p>
+          <p>Servicio ilustrativo: Cabañas familiares con cocina equipada.</p>
+          <p class="pendiente-servicio">Tarifa real: pendiente de verificación. No se publica un precio confirmado.</p>
+          <p>Contacto y dirección: pendientes de verificación; no disponibles.</p>
         </article>
       </div>
+      <aside class="consejos-servicios" aria-label="Antes de reservar alojamiento">
+        <h3>Antes de reservar</h3>
+        <ul>
+          <li>Confirma la ubicación, disponibilidad y accesibilidad directamente con el alojamiento.</li>
+          <li>Consulta el precio total, los servicios incluidos y las condiciones de cancelación.</li>
+          <li>Revisa los horarios de llegada y salida y cómo llegar desde tu punto de arribo.</li>
+        </ul>
+      </aside>
     </section>
 
-    <section class="seccion-servicios" id="transporte">
-      <h2>Transporte</h2>
+    <section class="seccion-servicios" id="transporte" aria-labelledby="titulo-transporte">
+      <h2 id="titulo-transporte">Transporte</h2>
       <p>Conoce alternativas para desplazarte por la región.</p>
-      <p class="aviso">Los siguientes servicios de transporte son ejemplos ficticios.</p>
+      <p class="aviso">Los siguientes servicios de transporte son ejemplos ilustrativos ficticios, no empresas verificadas ni servicios disponibles para contratar.</p>
 
       <div class="tarjetas-servicios">
         <article>
+          <p class="ejemplo-servicio">Ejemplo ilustrativo · Ficticio</p>
           <h3>Traslados Araucanía</h3>
-          <p>Ubicación: Temuco, La Araucanía</p>
-          <p>Servicio: Traslados turísticos y viajes programados.</p>
-          <p>Precio referencial: Desde $15.000 CLP</p>
-          <p>Contacto: Por definir</p>
+          <p>Ubicación del ejemplo: Temuco, La Araucanía</p>
+          <p>Servicio ilustrativo: Traslados turísticos y viajes programados.</p>
+          <p class="pendiente-servicio">Tarifa real: pendiente de verificación. No se publica un precio confirmado.</p>
+          <p>Contacto y dirección: pendientes de verificación; no disponibles.</p>
         </article>
 
         <article>
+          <p class="ejemplo-servicio">Ejemplo ilustrativo · Ficticio</p>
           <h3>Ruta Volcánica</h3>
-          <p>Ubicación: Pucón, La Araucanía</p>
-          <p>Servicio: Transporte hacia destinos turísticos.</p>
-          <p>Precio referencial: Desde $12.000 CLP</p>
-          <p>Contacto: Por definir</p>
+          <p>Ubicación del ejemplo: Pucón, La Araucanía</p>
+          <p>Servicio ilustrativo: Transporte hacia destinos turísticos.</p>
+          <p class="pendiente-servicio">Tarifa real: pendiente de verificación. No se publica un precio confirmado.</p>
+          <p>Contacto y dirección: pendientes de verificación; no disponibles.</p>
         </article>
       </div>
+      <aside class="consejos-servicios" aria-label="Antes de organizar tus traslados">
+        <h3>Organiza tus traslados</h3>
+        <ul>
+          <li>Confirma horarios, puntos de salida y llegada y opciones de regreso con el operador.</li>
+          <li>Consulta el costo total, la reserva, las condiciones para equipaje y la accesibilidad antes de contratar.</li>
+          <li>Deja margen entre conexiones y revisa las condiciones de acceso al destino antes de salir.</li>
+        </ul>
+      </aside>
     </section>
 
-    <section class="seccion-servicios" id="gastronomia">
-      <h2>Gastronomía local</h2>
-      <p>Conoce emprendimientos que ofrecen productos alimenticios artesanales.</p>
-      <a class="enlace-gastronomia" href="emprendimientos.html#gastronomia">
-        Ver emprendimientos gastronómicos
+    <section class="seccion-servicios" id="gastronomia" aria-labelledby="titulo-gastronomia">
+      <h2 id="titulo-gastronomia">Gastronomía local</h2>
+      <p>Explora la sección de gastronomía local. Confirma horarios, precios y disponibilidad directamente con cada establecimiento antes de visitar.</p>
+      <!-- Integración futura (Carlos): sustituir este acceso por Link a /gastronomia cuando exista la ruta React. -->
+      <a class="enlace-gastronomia" href="gastronomia.html">
+        Explorar gastronomía local
       </a>
     </section>
   </main>
