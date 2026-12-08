@@ -1,14 +1,13 @@
 import { useEffect, useState } from "react";
-import { Link, useLocation } from "react-router";
+import { Link } from "react-router";
 import { API_URL } from "../api.js";
 import BannerPrincipal from "../components/BannerPrincipal.jsx";
 import ListaRutas from "../components/ListaRutas.jsx";
 import Sugerencias from "../components/Sugerencias.jsx";
-import ClimaActual from "../components/ClimaActual.jsx";
+import ClimaCiudades from "../components/ClimaCiudades.jsx";
 import BuscadorUbicacion from "../components/BuscadorUbicacion.jsx";
 import TarjetaEventos from "../components/TarjetaEventos.jsx";
 import BloqueInformativo from "../components/BloqueInformativo.jsx";
-import { enlaceSitio } from "../enlacesSitio.js";
 import "./Inicio.css";
 import { eventos as agenda } from "../datos/eventos.js";
 
@@ -16,29 +15,14 @@ const eventos = agenda.map((evento) => ({
   id: evento.id,
   nombre: evento.nombre,
   informacion: `${evento.enlace ? "Edición 2026 finalizada: " : ""}${evento.fecha} — ${evento.ubicacion}${evento.enlace ? "" : `. ${evento.estado}`}`,
-  enlace: evento.enlace || enlaceSitio(`pages/eventos.html#evento-${evento.id}`),
+  enlace: evento.enlace || `pages/eventos.html#evento-${evento.id}`,
 }));
 
 export default function Inicio() {
-  const { state } = useLocation();
   const [rutas, setRutas] = useState([]);
   const [cargando, setCargando] = useState(true);
   const [error, setError] = useState("");
 
-  useEffect(() => {
-    if (state?.scrollTo !== "mapa") {
-      return undefined;
-    }
-
-    const frame = window.requestAnimationFrame(() => {
-      document.getElementById("mapa")?.scrollIntoView({
-        behavior: "smooth",
-        block: "start",
-      });
-    });
-
-    return () => window.cancelAnimationFrame(frame);
-  }, [state]);
 
   useEffect(() => {
     const controlador = new AbortController();
@@ -87,10 +71,10 @@ export default function Inicio() {
       />
       <div className="inicio-distribucion">
         <TarjetaEventos titulo="Agenda de eventos" eventos={eventos} />
-        <div className="inicio-mapa" id="mapa">
+        <div className="inicio-mapa" id="mapa" tabIndex={-1}>
           <BuscadorUbicacion titulo="Mapa de La Araucanía" />
         </div>
-        <ClimaActual />
+        <ClimaCiudades />
         <BloqueInformativo titulo="Explorar La Araucanía" secciones={["Explorar La Araucanía", "Servicios para tu viaje"]} />
       </div>
       <div className="inicio-rutas">

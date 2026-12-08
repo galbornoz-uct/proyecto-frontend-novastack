@@ -11,6 +11,8 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>EcoRuta Temuco</title>
     <link rel="stylesheet" href="css/styles.css">
+    <link rel="stylesheet" href="css/clima-pagina.css">
+    <script src="js/clima.js" defer></script>
     <link rel="stylesheet" href="css/navegacion.css">
     <link rel="stylesheet" href="css/distribucion.css">
     <link rel="stylesheet" href="css/footer.css">
@@ -83,38 +85,11 @@
             <a href="pages/eventos.html">Ver todos los eventos</a>
         </article>
 
-        <!-- CLIMA -->
-        <article>
-            <h2>Clima detallado</h2>
-            <label for="ciudad">Ciudad</label>
-            <select id="ciudad" name="ciudad">
-                    <option value="temuco" selected>Temuco</option>
-                    <option value="pucon">Pucón</option>
-                    <option value="villarrica">Villarrica</option>
-                    <option value="cunco">Cunco</option>
-                    <option value="curacautin">Curacautín</option>
-                    <option value="angol">Angol</option>
-                    <option value="lonquimay">Lonquimay</option>
-                    <option value="melipeuco">Melipeuco</option>
-                    <option value="carahue">Carahue</option>
-                </select>
-
-            <p><strong>16 °C</strong></p>
-            <p>Parcialmente nublado</p>
-
-            <ul>
-                <li>Humedad: 65 %</li>
-                <li>Viento: 22 km/h</li>
-                <li>Sensación térmica: 14 °C</li>
-            </ul>
-
-            <h3>Pronóstico</h3>
-            <ul>
-                <li>Hoy: mínima 10 °C, máxima 14 °C</li>
-                <li>Mañana: mínima 10 °C, máxima 16 °C</li>
-                <li>Próximos días: lluvia ocasional</li>
-            </ul>
-            <a class="clima-ver-mas" href="pages/clima.html">Ver más</a>
+        <!-- El mismo componente de clima que utiliza React. -->
+        <article class="clima-portada">
+            <iframe data-clima class="clima-marco" src="aplicacion/clima.html" title="Clima y pronóstico de La Araucanía"></iframe>
+            <noscript><p>Activa JavaScript para consultar el clima y pronóstico.</p></noscript>
+            <a class="clima-ver-mas" href="pages/clima.html">Ver más sobre el clima</a>
         </article>
 
         <!-- MAPA -->

@@ -1,5 +1,4 @@
-import { useRef } from "react";
-import { enlaceSitio } from "../enlacesSitio.js";
+import { Link } from "react-router";
 import "./Servicios.css";
 
 const alojamientos = [
@@ -82,23 +81,8 @@ function ConsejosServicio({ titulo, consejos, etiqueta }) {
 }
 
 export default function Servicios() {
-  const contenido = useRef(null);
-
-  function irASeccion(event, id) {
-    // El desplazamiento es local: no cambia el hash que utiliza HashRouter.
-    event.preventDefault();
-    const destino = contenido.current?.querySelector(`#${id}`);
-    destino?.focus({ preventScroll: true });
-    destino?.scrollIntoView({
-      block: "start",
-      behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches
-        ? "instant"
-        : "smooth",
-    });
-  }
-
   return (
-    <div className="pagina-servicios" ref={contenido}>
+    <div className="pagina-servicios">
 
       <section className="banner-servicios">
         <h1>Servicios para tu viaje</h1>
@@ -111,9 +95,9 @@ export default function Servicios() {
           aria-label="Secciones de servicios"
           className="accesos-servicios"
         >
-          <a href="#/servicios" aria-controls="alojamiento" onClick={(event) => irASeccion(event, "alojamiento")}>Alojamiento</a>
-          <a href="#/servicios" aria-controls="transporte" onClick={(event) => irASeccion(event, "transporte")}>Transporte</a>
-          <a href="#/servicios" aria-controls="gastronomia" onClick={(event) => irASeccion(event, "gastronomia")}>Gastronomía local</a>
+          <Link to="#alojamiento" aria-controls="alojamiento">Alojamiento</Link>
+          <Link to="#transporte" aria-controls="transporte">Transporte</Link>
+          <Link to="#gastronomia" aria-controls="gastronomia">Gastronomía local</Link>
         </nav>
       </section>
 
@@ -198,12 +182,12 @@ export default function Servicios() {
           antes de visitar.
         </p>
 
-        <a
+        <Link
           className="enlace-gastronomia"
-          href={enlaceSitio("pages/gastronomia.html")}
+          to="/gastronomia"
         >
           Explorar gastronomía local
-        </a>
+        </Link>
       </section>
 
     </div>

@@ -22,8 +22,8 @@
         ['Cafetería Austral', 'Cafetería · Temuco', 'Ubicada en Manuel Bulnes 699, local 105.', 'gastronomia cafeteria cafe temuco', 'pages/gastronomia.html#cafeteria-austral'],
         ['Raíces del Ñielol', 'Emprendimiento · Ejemplo ficticio', 'Ficha ilustrativa; no corresponde a un negocio verificado.', 'emprendimientos artesanias sustentabilidad', 'pages/emprendimientos.html#raices-del-nielol'],
         ['Sabores del Volcán', 'Emprendimiento · Ejemplo ficticio', 'Ficha ilustrativa; no corresponde a un negocio verificado.', 'emprendimientos miel comida gastronomia productos', 'pages/emprendimientos.html#gastronomia'],
-        ['Guías de viaje', 'Guías', 'Información de guías y zonas de recorrido por definir.', 'guias turismo recorridos', 'pages/guias.html'],
-        ['Clima', 'Clima', 'Datos estáticos de ejemplo; no es un pronóstico en tiempo real.', 'clima pronostico tiempo temperatura ciudades', 'pages/clima.html'],
+        ['Guías de viaje', 'Guías', 'Orientaciones para preparar tu visita; aún no hay guías turísticos registrados.', 'guias turismo recorridos', 'pages/guias.html'],
+        ['Clima', 'Clima', 'Condiciones actuales y pronóstico de tres días para nueve ciudades.', 'clima pronostico tiempo temperatura ciudades', 'pages/clima.html'],
         ['Mapa de La Araucanía', 'Mapa interactivo', 'Busca un lugar de Chile y consulta su ubicación en OpenStreetMap.', 'mapa ubicacion destinos', 'index.html#mapa']
     ].map(([titulo, categoria, descripcion, etiquetas, href]) => ({ titulo, categoria, descripcion, etiquetas, href }));
 

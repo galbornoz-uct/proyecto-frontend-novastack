@@ -1,13 +1,13 @@
-# Nombre del Proyecto / Novastack
+# EcoRuta Temuco — NovaStack
 
-## Integrantes y y roles de cada integrante (Sprint actual)
+## Integrantes y roles de cada integrante (Sprint actual)
 
 | Nombre | Rol ágil |
 |---|---|
 | Matias Salinas  | Product Owner |
 | Gonzalo Albornoz | Scrum Master |
 | Rodrigo Sevilla | Developers |
-| Carlos Nahuelcoy | QA/Tester |
+| Carlos Nahuelcoy | QA/Tester e integrador |
 
 ## Descripción breve del trabajo
 
@@ -27,7 +27,9 @@ proyecto-frontend-novastack/
 │
 ├── js/
 │
-└── pages/
+├── pages/
+├── app/          # React, Vite y servidor intermediario
+└── aplicacion/   # Compilación publicada por GitHub Pages
 ```
 
 ### Descripción de los archivos y carpetas
@@ -42,25 +44,44 @@ proyecto-frontend-novastack/
 ## Tecnologías utilizadas en este html
 
 - HTML5 / CSS3
-- JavaScript / TypeScript
-- (Framework a definir)
-- (API consumida)
+- JavaScript, React y Vite
+- React Router (HashRouter) y Leaflet
+- Open-Meteo, OpenStreetMap/Nominatim y json-server local
 
-## Cómo ejecutar este proyecto
+## Ejecución local desde un clon nuevo
+
+Usa Node.js 24 y npm. Desde la raíz:
 
 ```bash
-# Instalar dependencias
 cd app
 npm ci
-
-# Ejecutar en modo desarrollo
-npm run dev
 ```
 
-## Estado del proyecto:
+Abre tres terminales en `app/` y deja cada proceso activo:
 
-- Sprint actual: Sprint 3 (Semana 11)
-- Última actualización: (fecha)
+```bash
+# Terminal 1: rutas, reseñas y sugerencias
+npm run api
+# Terminal 2: intermediario local de Nominatim
+node servidor/nominatim.mjs
+# Terminal 3: React
+npm run dev -- --port 5173 --strictPort
+```
+
+Abre **http://localhost:5173/**. El origen debe ser `localhost:5173` para
+coincidir con CORS del intermediario, que escucha en `127.0.0.1:3101`.
+La API propia escucha en `localhost:3001`. No vuelvas a iniciar procesos en
+un puerto ocupado: usa la terminal donde ya están ejecutándose.
+
+Para revisar también el HTML, desde la raíz abre otra terminal y ejecuta
+`python -m http.server 8001`; visita http://localhost:8001/. Sus marcos de
+mapa y clima cargan Vite localmente. Mantén Vite activo en el puerto 5173.
+
+## Estado del proyecto
+
+- Entrega final Demo Day; integración de vistas y clima: 7 de diciembre de 2026.
+- Los establecimientos ficticios y la información no verificada se identifican
+  en las fichas. No se presentan como reservas ni contactos reales.
 
 ## Tablero Kanban:
 
@@ -72,9 +93,9 @@ https://galbornoz-uct.github.io/proyecto-frontend-novastack/
 
 ### Publicación de React — Semana 13
 
-La URL prevista para la aplicación es
+La aplicación se publica en
 https://galbornoz-uct.github.io/proyecto-frontend-novastack/aplicacion/.
-Estará disponible después de fusionar el PR final de publicación. El enlace
+Los cambios nuevos se ven allí después de fusionar su compilación. El enlace
 «Aplicación» del menú del sitio estático apunta a esa carpeta.
 
 Desde `app/`, `npm run dev` utiliza la API propia en `http://localhost:3001`
@@ -95,9 +116,9 @@ Las consultas van a `https://api-propia.invalid`, una dirección deliberadamente
 inexistente, para mostrar los estados de error sin acceder al localhost de quien
 visita el sitio. Open-Meteo sigue consultándose por HTTPS desde el navegador.
 
-Nominatim necesita publicar su intermediario por separado. Mientras no se
-configure `VITE_NOMINATIM_PROXY_URL`, el aviso y el buscador indican que las
-ubicaciones no están disponibles. El intermediario ya está publicado en Render y se comprobó su respuesta
+Nominatim usa el intermediario publicado en Render. La compilación debe incluir
+`VITE_NOMINATIM_PROXY_URL`; si se omite, el buscador indica que no está disponible.
+Se comprobó su respuesta
 desde GitHub Pages. Consulta «Segunda API pública externa — Nominatim»
 para obtener su URL. La rama `deploy/configuracion` incluye el código y la plantilla de hallazgos en
 `.github/ISSUE_TEMPLATE/hallazgo-qa.md`, pero no los archivos generados. Tras
@@ -353,25 +374,26 @@ Desde la raíz: `git diff --check`.
 
 ### API pública externa
 
-El proyecto utiliza Open-Meteo en Inicio de React, mediante `app/src/components/ClimaActual.jsx`, y en la vista HTML Lugares, mediante `js/clima-rutas.js`.
+El componente `app/src/components/ClimaCiudades.jsx` consulta Open-Meteo desde
+`useEffect`, al cargar, cambiar de ciudad o reintentar. Se comparte entre Inicio
+y Clima en React y los marcos de clima de `index.html` y `pages/clima.html`.
+Lugares conserva además su consulta meteorológica por destino.
 
 | Dato | Valor |
 |---|---|
-| Nombre | Open-Meteo. |
-| URL base | https://api.open-meteo.com |
-| Endpoint que usaremos | `GET /v1/forecast`. |
-| Variables utilizadas | `temperature_2m` (temperatura en °C), `wind_speed_10m` (velocidad del viento en km/h) y `weather_code` (código de las condiciones del cielo). |
-| Requiere autenticación | No requiere autenticación ni clave de API para el uso actual, conforme al requisito del curso. |
-| Vista en que aparece | Inicio de React (`app/src/paginas/Inicio.jsx`), mediante `ClimaActual.jsx`; y Lugares (`pages/lugares.html`), mediante `js/clima-rutas.js`. |
-| Para qué le sirve al usuario | Mostrar temperatura, velocidad del viento y condiciones del cielo de lugares turísticos para ayudar a planificar las visitas. |
+| Proveedor | [Open-Meteo](https://open-meteo.com/) |
+| Endpoint | `GET https://api.open-meteo.com/v1/forecast` |
+| Actual | Temperatura, humedad, sensación térmica, viento y código del cielo |
+| Pronóstico | Tres días: fecha, estado del cielo y máxima/mínima |
+| Ciudades | Temuco, Pucón, Villarrica, Cunco, Curacautín, Angol, Lonquimay, Melipeuco y Carahue |
+| Parámetros | Coordenadas públicas, `forecast_days=3`, `wind_speed_unit=kmh`, `timezone=America/Santiago` |
+| Autenticación | Sin clave en esta integración |
 
-La consulta envía las coordenadas de cada lugar mediante `latitude` y `longitude`, solicita las tres variables con `current=temperature_2m,wind_speed_10m,weather_code` y utiliza `timezone=America/Santiago`. El código lee los datos desde `current` en la respuesta JSON y traduce `weather_code` a una descripción del cielo.
-
-En Inicio de React se consulta el Cerro Ñielol (latitud -38.71708, longitud -72.58328),
-con viento en km/h. El componente consulta al cargar con `useEffect([])`, muestra
-sus propios estados de carga y error y cita a Open-Meteo en la interfaz. El clima
-es independiente de la API propia: si falla Open-Meteo, las rutas se mantienen;
-si se detiene json-server, el clima puede seguir cargando.
+El componente valida la respuesta, muestra carga/error propios y permite
+reintentar. Al cambiar de ciudad cancela la consulta anterior y oculta sus
+datos; el tiempo límite es de 15 segundos. Las fechas del pronóstico provienen
+de la API, sin depender del huso horario del dispositivo. Un fallo del clima
+no impide usar el menú, el mapa ni las vistas de contenido.
 
 ### Segunda API pública externa — Nominatim (OpenStreetMap)
 
@@ -563,3 +585,49 @@ Para revisar el HTML localmente, sirve la raíz por HTTP, levanta Vite en
 `http://localhost:5173` y ejecuta `node servidor/nominatim.mjs` desde `app/`.
 El HTML local carga el mapa desde Vite para usar el intermediario local.
 El resto de la aplicación local utiliza `npm run api` como antes.
+
+## Integración final: navegación, Guías, Servicios y clima
+
+Todas las vistas están conectadas mediante HashRouter: `/`, `/rutas`,
+`/rutas/:id`, `/proponer-ruta`, `/lugares`, `/explorar`, `/eventos`, `/guias`,
+`/servicios`, `/emprendimientos`, `/gastronomia` y `/clima`.
+El menú, el buscador y los enlaces de contenido permanecen dentro de React.
+Las anclas como `#/servicios#alojamiento` y `#/#mapa` desplazan a su sección
+al navegar o recargar. El buscador sugiere contenido al escribir; permite Tab,
+flechas arriba/abajo, Enter en un enlace y Escape para cerrar.
+
+Guías y Servicios conservan el contenido del HTML. Se corrigieron el acceso
+al mapa y los textos que lo anunciaban como futuro, además del aviso obsoleto
+de clima de ejemplo. Ambas versiones usan ahora el mismo clima real.
+
+### Generar la versión publicada
+
+En `app/`, copia `.env.example` a `.env.production.local` y configura:
+
+```dotenv
+VITE_NOMINATIM_PROXY_URL=https://ecoruta-temuco-nominatim.onrender.com/buscar-ubicacion
+```
+
+Después ejecuta `npm run lint` y `npm run build`. El build reemplaza
+`aplicacion/` y genera tres entradas: `index.html`, `mapa.html` y `clima.html`.
+Los marcos HTML incorporan estos dos últimos, con altura adaptable y título
+accesible. No edites los archivos generados manualmente. En esta integración
+se incluye la compilación para publicar juntos el código y los nuevos marcos;
+la instrucción de PR separado de Semana 13 describe aquel flujo anterior.
+
+Revisa con `npm run preview` y sirve la raíz por HTTP para comprobar el HTML.
+En producción, la API propia conserva su aviso y error previsto; no se aloja
+json-server en GitHub Pages. Clima y mapa utilizan los servicios HTTPS.
+
+Antes del merge, otro integrante debe revisar navegación, clima y errores,
+anclas de Guías/Servicios y ausencia de corte horizontal en celular.
+
+Validación de esta integración (7 de diciembre de 2026): build correcto y lint
+sin errores, con dos advertencias anteriores en `FormularioResena.jsx` y
+`DetalleRuta.jsx`. Se comprobaron las ocho vistas a 375 px, el buscador con
+teclado y las anclas al navegar y recargar. Con respuestas simuladas se probaron
+cambio de ciudad, cancelación, fallo de red, datos inválidos y reintento; también
+se comprobó el tiempo límite real de 15 segundos. Open-Meteo respondió HTTP 200
+para Temuco y Pucón con tres fechas de pronóstico. La compilación se probó bajo
+un subdirectorio equivalente al de Pages, incluido el marco HTML y el menú móvil,
+sin errores JavaScript de página.

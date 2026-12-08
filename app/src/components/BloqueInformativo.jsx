@@ -1,4 +1,4 @@
-import { enlaceSitio } from "../enlacesSitio.js";
+import EnlaceContenido from "./EnlaceContenido.jsx";
 import "./BloqueInformativo.css";
 
 
@@ -62,7 +62,7 @@ export default function BloqueInformativo({ titulo, secciones = [] }) {
                 <ul className={claseLista}>
                   {enlaces.map((enlace) => (
                     <li key={enlace.href}>
-                      <a href={enlace.href.startsWith("pages/") ? enlaceSitio(enlace.href) : enlace.href}>
+                      <EnlaceContenido href={enlace.href}>
                         {enlace.descripcion ? (
                           <span>
                             <strong>{enlace.nombre}</strong>
@@ -71,7 +71,7 @@ export default function BloqueInformativo({ titulo, secciones = [] }) {
                         ) : (
                           <strong>{enlace.nombre}</strong>
                         )}
-                      </a>
+                      </EnlaceContenido>
                     </li>
                   ))}
                 </ul>
